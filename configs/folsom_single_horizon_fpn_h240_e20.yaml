@@ -1,0 +1,12 @@
+experiment: single_horizon_fpn_h240_e20_20261210
+output_dir: paper_experiments/single_horizon_fpn_h240_e20_20261210
+source_protocol: paper_experiments/batch_diversity_h60/kd_shuffle/protocol.json
+kd_source_protocol: paper_experiments/fpn_grid4_frozen_decoder_h120_e20/protocol.json
+label_source_csv: /Data_PHD_Backup/phd20_maizhen_ning/lyh/14_16_5T_ghi.csv
+horizons_min: [240]
+target_indices: [null]
+epochs: 20
+seed: 2026
+gpu: 3
+initialization: Official pretrained visual backbones only; fresh temporal, fusion and prediction modules
+order: [teacher_sup, student_sup, student_kd]

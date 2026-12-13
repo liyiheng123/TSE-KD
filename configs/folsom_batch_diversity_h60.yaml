@@ -1,0 +1,31 @@
+experiment: batch_diversity_h60
+source_protocol: paper_experiments/nrmse_control_h60/huber_sup/protocol.json
+seed: 2026
+epochs: 30
+max_gpus: 4
+deterministic_algorithms: true
+cublas_workspace_config: ':4096:8'
+gt_mse_weight: 0.0
+reliability_multiplier: 1.0
+image_cosine_weight: 0.0
+groups:
+  sup_block:
+    sampling: block
+    output_weight: 0.0
+    image_relation_weight: 0.0
+    micro_weight: 0.0
+  kd_block:
+    sampling: block
+    output_weight: 1.0
+    image_relation_weight: 0.05
+    micro_weight: 0.1
+  sup_shuffle:
+    sampling: sample
+    output_weight: 0.0
+    image_relation_weight: 0.0
+    micro_weight: 0.0
+  kd_shuffle:
+    sampling: sample
+    output_weight: 1.0
+    image_relation_weight: 0.05
+    micro_weight: 0.1

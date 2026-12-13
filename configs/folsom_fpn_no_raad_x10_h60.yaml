@@ -1,0 +1,20 @@
+experiment: fpn_no_raad_x10_h60
+source_protocol: paper_experiments/reverse_spatial_head_no_raad_x10_h60/protocol.json
+output_dir: paper_experiments/fpn_no_raad_x10_h60
+student_model:
+  fpn_channels: 128
+sampling: sample
+output_weight: 0.0
+image_relation_weight: 0.5
+spatial_weight: 1.0
+spatial_temperature: 0.1
+teacher_channels: [384]
+head_matching_weight: 1.0
+head_distribution_weight: 1.0
+temporal_dim: 128
+latent_tokens: 3
+sinkhorn_epsilon: 0.1
+sinkhorn_iterations: 20
+distribution_bandwidth: 1.0
+image_alignment: Resize MobileNet features 3/8/12 to the grid of feature 3, concatenate and fuse by 1x1 convolution. Match only this map to frozen DINOv2 block 11 patch tokens.
+concat_alignment: Per sample and per branch, map the 128-dimensional encoded image and GHI vectors to [-1,1] before concatenation. Constant vectors map to zero.

@@ -1,0 +1,27 @@
+experiment: reverse_spatial_head_no_raad_x10_h60
+source_protocol: /data/phd20_maizhen_ning/lyh/solar_kd_clean/paper_experiments/batch_diversity_h60/kd_shuffle/protocol.json
+output_dir: /data/phd20_maizhen_ning/lyh/solar_kd_clean/paper_experiments/reverse_spatial_head_no_raad_x10_h60
+seed: 2026
+epochs: 30
+batch_size: 128
+workers: 4
+sampling: sample
+output_weight: 0.0
+image_relation_weight: 0.5
+spatial_weight: 1.0
+spatial_temperature: 0.1
+spatial_stage_weights: [1.0, 1.0, 1.0]
+student_channels: [24, 48, 576]
+teacher_channels: [384, 384, 384]
+head_matching_weight: 1.0
+head_distribution_weight: 1.0
+temporal_dim: 128
+latent_tokens: 3
+sinkhorn_epsilon: 0.1
+sinkhorn_iterations: 20
+distribution_bandwidth: 1.0
+teacher_usage: frozen online forward on the same batch; no spatial feature cache
+image_alignment: teacher blocks [3,7,11] versus student features [3,8,12]; same historical frame and fixed spatial coordinates at every stage
+spatial_weighting: per-frame softmax(detached cosine distance / 0.1); farther positions receive larger weights; minimize weighted cosine distance
+head_alignment: original image and GHI 3-to-4 Micro-OT with cosine cost and negative-cost Sinkhorn kernel
+head_distribution: mean of image and GHI head RBF-MMD squared on batch distributions of unit-normalized 128D vectors; bandwidth 1

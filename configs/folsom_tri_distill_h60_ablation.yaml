@@ -1,0 +1,11 @@
+experiment: tri_distill_h60_ablation
+parent_experiment: paper_experiments/tri_distill_h60
+groups:
+  no_image_affinity:
+    image_relation_weight: 0.0
+    micro_weight: 0.1
+    description: Remove image affinity; retain both temporal Micro-OT branches and RAAD.
+  no_micro_ot:
+    image_relation_weight: 0.05
+    micro_weight: 0.0
+    description: Remove both temporal Micro-OT branches; retain image affinity and RAAD.

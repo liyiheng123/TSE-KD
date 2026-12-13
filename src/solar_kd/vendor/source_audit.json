@@ -1,0 +1,40 @@
+{
+  "repository": "https://github.com/jyh0526/DSD",
+  "commit": "050c40045a834c5b523d6aa76e42ff86f5df4709",
+  "review_date": "2026-11-09",
+  "mode": "static source analysis; no installation/import/training",
+  "python_files_ast_parsed": 39,
+  "syntax_failures": 0,
+  "source_sha256": {
+    "README.md": "4692afbafc834ecf6ff4fb8753eacf55b2f4d67a81b9a8b179c0a30bbb8a3b50",
+    "exp/exp_hetero_dsd.py": "18ec2c184e9433337bbd0eaf783fd9e905bcc7db53116decff2df03be333f529",
+    "exp/exp_basic.py": "65ebcd90d449403fd226d240bba4293a3aaa0ec6579360c63bc33bd234dfbe5a",
+    "models/LMPNet.py": "61820769bb279fd2a2f38466fb27c7ab7810b5cd99560dcdd37b683af8625f2b",
+    "models/PatchTST.py": "6e3a4dcf2fe024afbbfadb24a27770e54713b70fa5ef7ddde178b354789bb9ce",
+    "run.py": "3fd34cf8bacd542dc9a2c913980aaa53ae1941e2dda4270d55a884eea6110ed3",
+    "requirements.txt": "608ee0b0c00557e13ad51a15273f30f8adaa17d838fc4bbb4201ac6facbc0e5a",
+    "scripts/ETTh1.sh": "5567ba13743aaa64e0aa2343d2256e50d67f60c834f6f0fc0225db55dec4f590",
+    "utils/tools.py": "3ca51a30c26e7025aede4e940bc2e196749909062db059432d2018eb4c286d32",
+    "data_provider/data_factory.py": "f7123af3ec1fb412a724075fba61dcdb29e851ac6ba062db77da533ca6ca45b7"
+  },
+  "confirmed_mismatches": {
+    "readme_unknown_flags": [
+      "--lambda_spkd",
+      "--lambda_ot"
+    ],
+    "script_unknown_flags": [
+      "--lambda_feat"
+    ],
+    "script_missing_entry": "run_hetero_distill.py",
+    "readme_unregistered_student": "DistilDLinear",
+    "actual_registered_student": "LMPNet",
+    "conflicting_numpy": [
+      "1.24.0",
+      "1.23.5"
+    ],
+    "conflicting_scikit_learn": [
+      "1.3.1",
+      "1.4.0"
+    ]
+  }
+}

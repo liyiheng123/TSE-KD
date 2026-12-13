@@ -1,0 +1,41 @@
+experiment: fpn_grid4_frozen_decoder_h120_e20
+source_protocol: paper_experiments/single_horizon_transfer_h120/student_kd_shuffle/protocol.json
+output_dir: paper_experiments/fpn_grid4_frozen_decoder_h120_e20
+epochs: 20
+student_model:
+  fpn_channels: 128
+  fpn_pool_size: 4
+  freeze_teacher_decoder: true
+sampling: sample
+output_weight: 0.0
+image_relation_weight: 0.5
+spatial_weight: 1.0
+spatial_temperature: 0.1
+teacher_channels:
+- 384
+head_matching_weight: 1.0
+head_distribution_weight: 1.0
+temporal_dim: 128
+latent_tokens: 3
+sinkhorn_epsilon: 0.1
+sinkhorn_iterations: 20
+distribution_bandwidth: 1.0
+fusion_alignment_weight: 1.0
+prediction_alignment_weight: 1.0
+image_alignment: Resize MobileNet features 3/8/12 to the grid of feature 3, concatenate
+  and fuse by 1x1 convolution. Match this map to frozen DINOv2 block 11 patch tokens.
+image_readout: Adaptive 4x4 regional average pooling, flatten to 2048 dimensions,
+  and Linear(2048,128) before image LMPNet.
+concat_alignment: Map image and GHI branch vectors separately to [-1,1], concatenate
+  to 256 dimensions, then apply a trainable Linear(256,128).
+decoder_initialization: Copy predictor weights from the selected teacher checkpoint
+  into the student predictor, freeze every decoder parameter, and keep its dropout
+  in eval mode during student training.
+fusion_alignment: Mean squared error between the student's projected 128-dimensional
+  fusion vector and the detached teacher fusion vector.
+prediction_alignment: Mean squared error between student and detached teacher predictions,
+  divided by the existing output_mse_scale.
+horizons_min:
+- 120
+target_indices:
+- null

@@ -1,0 +1,37 @@
+# Python and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.cache/
+.env
+.env.*
+
+# Datasets, pretrained weights, trained checkpoints and generated artifacts
+data/
+weights/
+outputs/
+runs/
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.log
+*.pid
+*.tmp
+code_snapshot/
+
+# Frozen protocol.json files are deliberately tracked as configuration inputs.
